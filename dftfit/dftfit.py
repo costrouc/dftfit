@@ -61,7 +61,7 @@ def _dftfit_internal(configuration, potential, training, run_id):
         population_size = configuration.population - 1
     else:
         population_size = configuration.population
-    population = optimize.population(configuration.population, seed=configuration.seed)
+    population = optimize.population(population_size, seed=configuration.seed)
     if configuration.include_initial_guess:
         logger.info('(population) including initial potential guess')
         population.push_back(potential.optimization_parameters)
